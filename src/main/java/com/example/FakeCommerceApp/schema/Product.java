@@ -4,6 +4,8 @@ package com.example.FakeCommerceApp.schema;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 import org.springframework.web.ErrorResponse;
 
 import java.math.BigDecimal;
@@ -15,6 +17,8 @@ import java.math.BigDecimal;
 @Builder
 @Entity
 @Table(name = "products")
+@SQLDelete(sql = "UPDATE products SET deleted_at = CURRENT_TIMESTAMP WHERE id = ?")
+@SQLRestriction("deleted_at IS NULL")
 public class Product extends BaseEntity{
     // primary key
      @Column(nullable = false) //make the colum not null means without value cant insert data
