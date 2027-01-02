@@ -27,7 +27,8 @@ public class Product extends BaseEntity{
     private BigDecimal price;
     private String rating;
 
-    @ManyToOne  //it can be read as many products can have one category
+    @ManyToOne(fetch = FetchType.LAZY) //it can be read as many products can have one category
+    //FetchTpye.LAZY is tells that after load all the page then load things
     @JoinColumn(name = "categoryId",nullable = false)
     private Category category;
 

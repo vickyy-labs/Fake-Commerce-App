@@ -11,8 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/products")
-//@RequiredArgsConstructor
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ProductController {
   private final ProductService productService;
 
@@ -26,7 +25,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product createProduct(CreateProductRequestDto requestDto){
+    public Product createProduct(@RequestBody CreateProductRequestDto requestDto){
       return productService.CreateProduct(requestDto);
     }
 

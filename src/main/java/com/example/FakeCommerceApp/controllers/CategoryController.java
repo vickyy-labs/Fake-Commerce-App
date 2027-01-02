@@ -11,9 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Service
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 @RequestMapping("/api/v1/categories")
 public class CategoryController {
     private final CategoryService categoryService;
@@ -30,6 +29,8 @@ public class CategoryController {
     public Category getCategoryById(@PathVariable Long id){
         return categoryService.getCategoryById(id);
     }
+
+
     @DeleteMapping("/{id}")
     public void deleteCategory(@PathVariable Long id){
         categoryService.deleteCategory(id);
